@@ -1,4 +1,4 @@
-# Trabalho 2: Aprendizado de Máquina — Previsão de Preço de Veículos (AutoScout Data)
+# Trabalho 2: Aprendizado de Máquina - Previsão de Preço de Veículos (AutoScout Data)
 
 ## Descrição
 
@@ -92,14 +92,14 @@ O PDF será gerado em `relatorio/relatorio_tecnico.pdf`.
 ## Tecnologias e Bibliotecas
 
 - **Python 3.10+**
-- **pandas** — Manipulação e análise de dados
-- **numpy** — Computação numérica
-- **matplotlib** — Visualização de dados
-- **seaborn** — Visualização estatística
-- **scikit-learn** — Modelos de aprendizado de máquina
-- **fpdf2** — Geração de relatório em PDF
-- **kagglehub** — Download do dataset do Kaggle
-- **jupyter** — Ambiente de notebooks interativos
+- **pandas** - Manipulação e análise de dados
+- **numpy** - Computação numérica
+- **matplotlib** - Visualização de dados
+- **seaborn** - Visualização estatística
+- **scikit-learn** - Modelos de aprendizado de máquina
+- **fpdf2** - Geração de relatório em PDF
+- **kagglehub** - Download do dataset do Kaggle
+- **jupyter** - Ambiente de notebooks interativos
 
 ## Dataset
 
