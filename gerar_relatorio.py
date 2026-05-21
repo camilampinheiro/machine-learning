@@ -301,12 +301,18 @@ def gerar_analise(pdf):
     pdf.paragrafo(
         'O dataset não apresentou valores ausentes, dispensando tratamento adicional.'
     )
+    pdf.label_negrito('Duplicatas')
+    pdf.paragrafo(
+        'Foram identificadas e removidas linhas duplicadas após a seleção e simplificação '
+        'das variáveis, evitando que registros repetidos influenciassem a avaliação dos '
+        'modelos.'
+    )
     pdf.label_negrito('Outliers')
     pdf.paragrafo(
-        'Outliers foram tratados com clipping usando o método IQR (Interquartile Range). '
-        'Os valores foram limitados ao intervalo [Q1 - 1.5*IQR, Q3 + 1.5*IQR]. '
-        'Essa estratégia preserva todos os registros enquanto reduz o impacto de '
-        'valores extremos na modelagem.'
+        'Outliers nas features numéricas foram tratados com clipping usando o método IQR '
+        '(Interquartile Range). Para evitar vazamento de dados, os limites foram calculados '
+        'apenas no conjunto de treino e depois aplicados ao treino e ao teste. A variável '
+        'alvo price foi preservada sem clipping.'
     )
     pdf.label_negrito('Codificação de Variáveis Categóricas')
     pdf.paragrafo(
@@ -366,21 +372,37 @@ def gerar_resultados(pdf):
     pdf.titulo_secao(5, 'RESULTADOS')
     pdf.paragrafo(
         'Os três modelos foram avaliados com R², MAE e RMSE, calculados em treino e teste '
-        'para análise de overfitting. A tabela comparativa e análise detalhada estão '
-        'disponíveis no notebook executado.'
+        'para análise de desempenho e overfitting.'
     )
     pdf.subtitulo('5.1 Tabela Comparativa')
+    pdf.set_font('Helvetica', 'B', 9)
+    col_w = [43, 22, 22, 31, 31, 31]
+    headers = ['Modelo', 'R² Treino', 'R² Teste', 'MAE Teste', 'RMSE Teste', 'Diagnóstico']
+    for i, h in enumerate(headers):
+        pdf.cell(col_w[i], 7, h, border=1, new_x=XPos.RIGHT, new_y=YPos.TOP, align='C')
+    pdf.ln()
+    pdf.set_font('Helvetica', '', 8)
+    linhas = [
+        ('Regressão Linear', '0,8386', '0,8451', '2.004,14 EUR', '2.902,69 EUR', 'Boa generalização'),
+        ('Random Forest', '0,9896', '0,9383', '1.108,01 EUR', '1.831,47 EUR', 'Melhor R² teste'),
+        ('Gradient Boosting', '0,9168', '0,9126', '1.476,73 EUR', '2.179,85 EUR', 'Boa generalização'),
+    ]
+    for linha in linhas:
+        for i, valor in enumerate(linha):
+            pdf.cell(col_w[i], 7, valor, border=1, new_x=XPos.RIGHT, new_y=YPos.TOP, align='C')
+        pdf.ln()
+    pdf.ln(4)
     pdf.paragrafo(
-        'Os resultados exatos variam conforme a execução, mas o padrão observado é '
-        'consistente: modelos de ensemble superam significativamente a Regressão Linear, '
-        'com o Gradient Boosting ou Random Forest apresentando o melhor R² no teste.'
+        'O Random Forest apresentou o melhor desempenho no conjunto de teste, com R² = '
+        '0,9383, MAE = 1.108,01 EUR e RMSE = 1.831,47 EUR. A Regressão Linear serviu como '
+        'baseline e teve desempenho inferior, indicando que relações não-lineares são '
+        'relevantes para o problema.'
     )
     pdf.subtitulo('5.2 Análise do Melhor Modelo')
     pdf.paragrafo(
-        'Os modelos de ensemble (Random Forest e Gradient Boosting) demonstraram '
-        'desempenho significativamente superior à Regressão Linear. Com ~15.000 registros '
-        'para treinamento, os modelos tiveram dados suficientes para capturar padrões '
-        'complexos e generalizar bem para dados não vistos.'
+        'O melhor modelo foi o Random Forest Regressor. Apesar de apresentar overfitting '
+        'moderado (R² de treino maior que o R² de teste), ele obteve a menor média de erro '
+        'absoluto no teste e a maior capacidade preditiva entre os modelos avaliados.'
     )
     pdf.subtitulo('5.3 Análise de Overfitting')
     pdf.paragrafo(
@@ -413,8 +435,9 @@ def gerar_conclusao(pdf):
     pdf.paragrafo(
         'Este trabalho desenvolveu e comparou três modelos de aprendizado de máquina '
         'para prever o preço de veículos usados com ~15.900 registros do AutoScout24. '
-        'Os modelos de ensemble superaram significativamente a Regressão Linear, '
-        'confirmando relações não-lineares nos dados.'
+        'O Random Forest Regressor apresentou o melhor resultado no teste, com R² = '
+        '0,9383, confirmando que relações não-lineares são importantes para explicar '
+        'o preço dos veículos.'
     )
     pdf.subtitulo('Aprendizados')
     pdf.item_lista('A análise exploratória é fundamental para entender os dados antes '

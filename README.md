@@ -91,7 +91,7 @@ O PDF será gerado em `relatorio/relatorio_tecnico.pdf`.
 
 ## Tecnologias e Bibliotecas
 
-- **Python 3.10+**
+- **Python 3.10 a 3.13** recomendado para compatibilidade com o `requirements.txt`
 - **pandas** - Manipulação e análise de dados
 - **numpy** - Computação numérica
 - **matplotlib** - Visualização de dados
